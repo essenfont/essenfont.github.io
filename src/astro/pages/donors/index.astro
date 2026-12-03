@@ -31,7 +31,8 @@ const roles = roleOrder.filter(r => byRole[r]);
       <p class="dn-lede">
         Essenfont doesn't draw a single outline. Every one of its
         <strong>{formatNumber(stats.coverage?.totals?.covered ?? 0)}</strong> glyphs is
-        extracted from an existing OFL-licensed font — curated, normalized, and
+        extracted from an existing donor font (OFL-licensed, except for Full-Sung
+        under a non-commercial grant) — curated, normalized, and
         stitched into one universal typeface.
       </p>
     </header>
@@ -50,8 +51,8 @@ const roles = roleOrder.filter(r => byRole[r]);
         <span class="dn-stat-label">Unicode blocks</span>
       </div>
       <div class="dn-stat">
-        <span class="dn-stat-num">OFL</span>
-        <span class="dn-stat-label">all open-licensed</span>
+        <span class="dn-stat-num">OFL + NC</span>
+        <span class="dn-stat-label">FSung glyphs are non-commercial</span>
       </div>
     </div>
 

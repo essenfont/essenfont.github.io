@@ -143,7 +143,7 @@ const DONOR_FACTS = [
   'Noto Sans alone covers 9 scripts. Essenfont covers 338 blocks from 186 donors.',
   'FSung (Full-Sung) covers all CJK Unified Ideographs — over 100,000 characters.',
   'UniHieroglyphica is the canonical Egyptian Hieroglyphs font — 1,072 glyphs.',
-  'Every donor is OFL, Apache, MIT, or BSD licensed. Zero proprietary glyphs.',
+  'Every donor is OFL, Apache, MIT, or BSD licensed, except FSung (Full-Sung), which F.G. Wang grants for non-commercial use only.',
   'Some donors are synthetic — generated from Unicode Code Chart PDFs by ucode.',
   'The Tangut donor (Noto Serif Tangut) uses CFF outlines extracted via fontisan.',
 ];

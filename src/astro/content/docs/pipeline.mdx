@@ -28,7 +28,7 @@ Essenfont is assembled, not drawn. Five stages take 38 donor fonts and produce o
 
 ## The five stages, in detail
 
-1. **Read donors** — Open each of the 38 donor files via fontisan's `FontLoader`. Each donor declares its license, its sha256, and the codepoint ranges it covers. The build refuses anything outside the OFL-compatible policy before a single glyph is read.
+1. **Read donors** — Open each of the 38 donor files via fontisan's `FontLoader`. Each donor declares its license, its sha256, and the codepoint ranges it covers. The build refuses anything outside the OFL-compatible policy before a single glyph is read; `FSung-NC` is the one conditionally accepted exception, and its non-commercial restriction is propagated to the output font.
 
 2. **Build the codepoint map (CpMap)** — For every assigned Unicode 17 codepoint, decide which donor owns it. ucode's universal-set manifest is the authoritative per-codepoint donor assignment. PUA, surrogate, and reserved codepoints are filtered out. CBDT-only color-bitmap donors are kept out of the outline map.
 
