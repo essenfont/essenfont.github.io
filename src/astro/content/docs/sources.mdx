@@ -1,20 +1,20 @@
 ---
 title: "Donor strategy"
-description: "The donor strategy: OFL-compatible donors, the Tier 1/2/3 sourcing model, code-chart SVG extraction, and why Full-Sung is the CJK donor."
+description: "The donor strategy: OFL-compatible donors plus the non-commercial FSung grant, the Tier 1/2/3 sourcing model, code-chart SVG extraction, and why Full-Sung is the CJK donor."
 order: 6
 ---
 
 
 
-Essenfont contains no hand-drawn glyphs. Every one of the 159,866 characters it covers is sourced from one of three tiers: a canonical OFL-licensed donor font, a synthetic TTF extracted from the Unicode Code Charts PDFs, or a last-resort tofu box.
+Essenfont contains no hand-drawn glyphs. Every one of the 159,866 characters it covers is sourced from one of three tiers: a donor font (181 OFL-licensed, plus Full-Sung under a non-commercial grant), a synthetic TTF extracted from the Unicode Code Charts PDFs, or a last-resort tofu box.
 
 ## The three tiers
 
 ### Tier 1 — Real donor outlines (~99% of codepoints)
 
-Canonical OFL-licensed fonts: Noto Sans, Noto Sans Math, Noto Sans Cuneiform, Noto Serif Tangut, Noto Color Emoji + Noto Emoji, UniHieroglyphica, Symbola, BabelStone, Lentariso, Kedebideri, Kelly Tolong, and more.
+Canonical OFL-licensed fonts: Noto Sans, Noto Sans Math, Noto Sans Cuneiform, Noto Serif Tangut, Noto Color Emoji + Noto Emoji, UniHieroglyphica, Symbola, BabelStone, Lentariso, Kedebideri, Kelly Tolong, and more. Full-Sung, the CJK donor, is the exception: it is not OFL-licensed, and F.G. Wang's grant permits non-commercial use only (see below).
 
-Each donor declares its license, sha256, and codepoint coverage in `sources/manifest.yml`. The build refuses anything outside the OFL-compatible policy: OFL, Apache, MIT, BSD, CC0, UFL, Bitstream, GUST, CC-BY.
+Each donor declares its license, sha256, and codepoint coverage in `sources/manifest.yml`. The build refuses anything outside the OFL-compatible policy: OFL, Apache, MIT, BSD, CC0, UFL, Bitstream, GUST, CC-BY. The single conditionally accepted exception is `FSung-NC`, whose non-commercial restriction the build propagates to the output font's `name` table.
 
 ### Tier 2 — Synthetic code-chart extraction (~1%)
 
@@ -42,7 +42,7 @@ The CJK Unified Ideographs block (U+4E00–U+9FFF) is by far the largest: ~21,00
 **Full-Sung** (Taiwan 全宋體, by F.G. Wang) is chosen over Noto Sans CJK because:
 
 1. **Coverage.** Full-Sung covers every CJK ideograph through Extension J (Unicode 17). Noto Sans CJK stops at Extension F.
-2. **License.** Full-Sung is OFL-licensed, same as Noto.
+2. **License.** Full-Sung is *not* OFL-licensed like Noto. F.G. Wang grants it for non-commercial use only — academic research, educational work and personal reading — so commercial use of the FSung-derived glyphs requires his separate permission. See the [attribution record](https://github.com/essenfont/essenfont/blob/main/references/input-fonts/ATTRIBUTIONS.md).
 3. **Quality.** Full-Sung is a Serif (宋體) design — the standard body-text style for Traditional Chinese typography.
 4. **Scope.** Full-Sung's cmap is restricted to CJK blocks via `restrict_to_covers: true` so it doesn't leak Latin glyphs (which would look inconsistent with Noto Sans).
 

@@ -62,7 +62,9 @@ committed to this repo. The website links to the release URLs.
 
 Site code: MIT-style — see contributors.
 
-Essenfont font: SIL OFL 1.1 (see the
+Essenfont font: SIL OFL 1.1, plus F.G. Wang's non-commercial grant
+(FSung-NC) on the Full-Sung-derived CJK glyphs — commercial use of those
+glyphs is prohibited (see the
 [font repo](https://github.com/essenfont/essenfont)).
 
 ## Related

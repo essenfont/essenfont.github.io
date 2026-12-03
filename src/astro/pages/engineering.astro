@@ -17,7 +17,7 @@ const cards = [
     href: '/docs/sources',
     eyebrow: 'Where · glyphs',
     title: 'Where the glyphs come from',
-    body: 'The donor strategy: 38 OFL-compatible donors, the Tier 1/2/3 sourcing model, code-chart SVG extraction for blocks no font covers, and why Full-Sung (Taiwan 全宋體) is the CJK donor instead of Noto Sans CJK.',
+    body: 'The donor strategy: 38 donors, OFL-compatible apart from the Full-Sung non-commercial grant, the Tier 1/2/3 sourcing model, code-chart SVG extraction for blocks no font covers, and why Full-Sung (Taiwan 全宋體) is the CJK donor instead of Noto Sans CJK.',
   },
   {
     href: '/docs/formats',
@@ -49,7 +49,7 @@ const cards = [
     <header class="page-head">
       <h1>The whole story, in four pages</h1>
       <p class="lede">
-        Essenfont is one font that tries to cover every assigned Unicode 17 codepoint — {formatNumber(stats.unicode.assignedCodepointCount)} of them — using only OFL-licensed donor glyphs. The engineering story has four moving parts: <strong>why</strong> it exists, <strong>how</strong> it is built, <strong>where</strong> the glyphs come from, and <strong>where</strong> users can get it.
+        Essenfont is one font that tries to cover every assigned Unicode 17 codepoint — {formatNumber(stats.unicode.assignedCodepointCount)} of them — using donor glyphs that are OFL-licensed, apart from the Full-Sung glyphs under F.G. Wang's non-commercial grant. The engineering story has four moving parts: <strong>why</strong> it exists, <strong>how</strong> it is built, <strong>where</strong> the glyphs come from, and <strong>where</strong> users can get it.
       </p>
     </header>
 
@@ -98,7 +98,7 @@ const cards = [
           <strong>The glyph cap.</strong> A single OpenType face can hold at most 65,535 glyphs (16-bit glyph IDs). Unicode 17 has {formatNumber(stats.unicode.assignedCodepointCount)} assigned codepoints — roughly 2.5× the cap. A single TTF is physically impossible.
         </li>
         <li>
-          <strong>Redistribution.</strong> A universal fallback must be freely redistributable: bundled with OSes, embedded in PDFs, shipped in software. Every donor glyph has to be cleared for OFL redistribution, or the whole font is poisoned.
+          <strong>Redistribution.</strong> A universal fallback must be freely redistributable: bundled with OSes, embedded in PDFs, shipped in software. Every donor glyph has to be cleared for redistribution — under the OFL, or under a stated exception such as Full-Sung's non-commercial grant — or the whole font is poisoned.
         </li>
         <li>
           <strong>Authorship.</strong> Designing {formatNumber(stats.unicode.assignedCodepointCount)} glyphs by hand is a multi-decade project no one has finished. Canonical donor fonts (Noto, Full-Sung, etc.) already cover every assigned script authoritatively. Duplicating their work would either waste effort or introduce inconsistency. Essenfont's job is assembly, not authorship.

@@ -9,7 +9,7 @@ const stats = loadStats();
 ---
 <BaseLayout
   title="About — Essenfont"
-  description="Essenfont is a universal Unicode 17 font — one redistributable OpenType file covering every assigned codepoint, assembled from OFL-licensed donor fonts."
+  description="Essenfont is a universal Unicode 17 font — one redistributable OpenType file covering every assigned codepoint, assembled from 181 OFL-licensed donor fonts and the non-commercial Full-Sung donors."
   canonical="/about"
 >
   <ReadingLayout client:visible>
@@ -23,8 +23,9 @@ const stats = loadStats();
         <strong>Essenfont</strong> is a real font — not a library or a service. A single
         redistributable OpenType Collection (OTC) that covers every assigned Unicode 17
         codepoint ({formatNumber(stats.unicode.assignedCodepointCount)} characters across
-        {stats.unicode.blockCount} blocks), built from {stats.donorCount} canonical
-        OFL-licensed donor fonts.
+        {stats.unicode.blockCount} blocks), built from {stats.donorCount} donor
+        fonts — every one OFL-licensed except Full-Sung, which F.G. Wang grants
+        for non-commercial use only.
       </p>
       <p>
         There is no UFO source, no hand-designed glyphs. Every glyph is vector-extracted

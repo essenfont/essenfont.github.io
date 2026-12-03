@@ -19,7 +19,7 @@ const otcMB = Math.round((stats.fontBinaries.otcSizeBytes ?? 0) / 1024 / 1024);
 
 <BaseLayout
   title="Essenfont — Universal Unicode 17 Font"
-  description="One redistributable OpenType font covering every assigned Unicode 17 codepoint. Real outlines for ~160,000 characters, drawn from canonical OFL-licensed donor fonts."
+  description="One redistributable OpenType font covering every assigned Unicode 17 codepoint. Real outlines for ~160,000 characters, drawn from 181 OFL-licensed donor fonts and five non-commercial Full-Sung donors."
   canonical="/"
   active="specimen"
 >
@@ -60,7 +60,8 @@ const otcMB = Math.round((stats.fontBinaries.otcSizeBytes ?? 0) / 1024 / 1024);
       One font. Every assigned Unicode {version.version} codepoint.
       <br/>
       {version.charCount.toLocaleString()} characters across {version.blockCount} blocks,
-      drawn from {stats.donorCount} OFL-licensed donor fonts.
+      drawn from {stats.donorCount} donor fonts — OFL-licensed, except Full-Sung
+      under a non-commercial grant.
     </p>
     <div class="hero-cta">
       <a href="/download" class="btn btn-primary">Download OTC ({otcMB} MB)</a>
@@ -143,7 +144,7 @@ const otcMB = Math.round((stats.fontBinaries.otcSizeBytes ?? 0) / 1024 / 1024);
       <div class="how-step">
         <span class="how-num">01</span>
         <h3>Source</h3>
-        <p>{stats.donorCount} OFL-licensed donor fonts — Noto, Full-Sung, UniHieroglyphica, and more. Each glyph is extracted, never hand-drawn.</p>
+        <p>{stats.donorCount} donor fonts — Noto, UniHieroglyphica, and more under the OFL; Full-Sung under F.G. Wang's non-commercial grant. Each glyph is extracted, never hand-drawn.</p>
       </div>
       <div class="how-arrow">→</div>
       <div class="how-step">
