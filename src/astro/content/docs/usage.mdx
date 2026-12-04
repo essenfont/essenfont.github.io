@@ -17,7 +17,7 @@ Essenfont ships in multiple formats. The right one depends on your use case. Thi
 | App bundle (ship with app) | Per-plane TTFs | Works everywhere, pick the planes you need |
 | PDF / document | Per-plane TTF | Must embed; reader can't fetch at view time |
 | Fleet / CI (auto-managed) | Fontist | Package manager handles install + updates |
-| npm build pipeline | `npm install essenfont` | TypeScript types + font path for bundlers |
+| npm build pipeline | `npm install essenfont` | Per-plane WOFF2 + CSS, and the build-time metadata export |
 
 ---
 
@@ -113,12 +113,12 @@ Fontist downloads the OTC, registers it with the system font cache, and tracks v
 
 ## Plate VI — npm build pipeline
 
-**Goal:** Use Essenfont in a Vite/Astro/Next.js build with TypeScript types.
+**Goal:** Use Essenfont in a Vite/Astro/Next.js build.
 
 **Pick:** `npm install essenfont`.
 
-```ts
-// path     → absolute path to the OTC on disk
+```js
+const { metadata } = require('essenfont');
 // metadata → { version, donorCount, charCount, sha256 }
 ```
 

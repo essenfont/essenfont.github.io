@@ -1,18 +1,17 @@
 ---
 title: "npm API reference"
-description: "The essenfont npm package — TypeScript types for the font path, metadata, and build hooks."
+description: "The essenfont npm package — the build-time metadata export."
 order: 4
 ---
 
-The `essenfont` package is a thin shell: it exposes the canonical OTC path on disk, build-time metadata (version, donor count, character count, sha256), and a TypeScript-typed surface for build pipelines that need to know which file to embed.
+The `essenfont` package is CSS and fonts, plus one programmatic export: the build-time metadata of the release it was staged from (version, donor count, character count, sha256).
 
-## Imports
+## Import
 
-```ts
-import { path, metadata } from "essenfont";
+```js
+const { metadata } = require("essenfont");
 
-// path    → absolute path to the OTC on disk
-// metadata → { version, donorCount, charCount, sha256, ... }
+// metadata → { version, donorCount, charCount, sha256 }
 ```
 
 ## Metadata
@@ -22,27 +21,10 @@ import { path, metadata } from "essenfont";
 | `version` | `string` | Semver string from the source repo |
 | `donorCount` | `number` | Count of donor fonts, OFL-licensed and FSung-NC alike |
 | `charCount` | `number` | Assigned Unicode 17 codepoints covered |
-| `sha256` | `string` | OTC binary digest (integrity check) |
+| `sha256` | `string` | Digest of the OTC binary the release built (integrity check) |
 
-## Using the font binary in a build
-
-```ts
-import { path } from "essenfont";
-import { readFileSync } from "node:fs";
-
-// Use with fontTools, fontisan, or any SFNT parser
-const otcBytes = readFileSync(path);
-```
+The same record is also at `metadata.json` in the package, for consumers that read JSON rather than import the entry point.
 
 ## Build pipeline reference
 
-The full build is a Ruby pipeline in the [`essenfont/essenfont`](https://github.com/essenfont/essenfont) repo:
-
-```ruby
-# Donor registry → CpMap → Stitcher → OTC
-const cpMap     = Essenfont::CpMap.from_donors(donors)
-const stitcher  = Fontisan::Stitcher.new
-# ... (see the essenfont repo for the full pipeline)
-```
-
-See [Build pipeline](/docs/pipeline) for the full architecture.
+The full build is a Ruby pipeline in the [`essenfont/essenfont`](https://github.com/essenfont/essenfont) repo: a donor registry feeds a per-codepoint map, the Stitcher assembles the font, and the release pipeline emits the coverage, provenance and license records the metadata export summarizes. See [Build pipeline](/docs/pipeline) for the full architecture.
