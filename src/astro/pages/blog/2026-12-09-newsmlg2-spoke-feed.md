@@ -1,14 +1,15 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: Essenfont now publishes a NewsML-G2 news feed
 date: 2026-12-09
-description: This site now publishes news posts and emits a static NewsML-G2 feed at /news-data/newsml.xml for ingestion by the Ribose network hub.
 authors:
   - Essenfont
+
+title: "Essenfont: typeface engineering in the open"
+description: "Open font engineering tooling and typefaces — sources, pipelines, and published families."
 ---
 
-The Essenfont website now includes a dated blog section at `/blog` and emits a static, machine-readable NewsML-G2 feed at `/news-data/newsml.xml`.
+Essenfont treats typefaces as engineering artifacts: sources, build pipelines, and published families maintained in the open.
 
-Each dated post in the blog generates a corresponding NewsML-G2 article package under `/news-data/articles/` with canonical links pointing back to its URL on `https://www.essenfont.org/blog/`.
+This site publishes the project news and the engineering notes — what is being built, what shipped, and how the tooling works.
 
-The Ribose network hub ingests this feed at build time so updates published here can be syndicated across the network with full attribution.
+Essenfont is developed under the [essenfont organization](https://github.com/essenfont).
