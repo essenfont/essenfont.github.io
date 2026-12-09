@@ -6,7 +6,7 @@ import { validateOutput } from 'newsmlg2';
 
 const POSTS_DIR = 'src/astro/pages/blog';
 const OUT_DIR = 'dist/news-data';
-const BASE_URL = 'https://essenfont.github.io';
+const BASE_URL = 'https://www.essenfont.org';
 const DATED_POST_RE = /^(\d{4}-\d{2}-\d{2})-(.+)\.(md|adoc)$/;
 
 function walkFiles(dir: string): string[] {
