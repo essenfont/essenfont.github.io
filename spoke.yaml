@@ -1,0 +1,5 @@
+id: essenfont
+name: Essenfont
+base: https://essenfont.github.io
+contentDir: src/astro/pages/blog
+outDir: dist/news-data
