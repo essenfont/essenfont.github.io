@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gen-releases.mjs && node scripts/gen-donors.mjs && node scripts/gen-coverage.mjs && node scripts/gen-site-stats.mjs && node scripts/gen-search-index.mjs && astro build",
+    "build": "node scripts/gen-releases.mjs && node scripts/gen-donors.mjs && node scripts/gen-coverage.mjs && node scripts/gen-site-stats.mjs && node scripts/gen-search-index.mjs && astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
     "gen-stats": "node scripts/gen-site-stats.mjs",
     "gen-releases": "node scripts/gen-releases.mjs",
@@ -29,6 +29,9 @@
     "@types/node": "^25.4.0",
     "@vitest/coverage-v8": "^4.1.10",
     "happy-dom": "^20.10.6",
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1",
+    "newsmlg2": "^0.2.1",
     "tailwindcss": "^4.3.2",
     "typescript": "^5.9.3",
     "vite": "^8.1.4",

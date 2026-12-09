@@ -1,0 +1,74 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Frontmatter {
+  title: string;
+  description?: string;
+  date?: string | Date;
+  authors?: string[];
+}
+
+interface Props {
+  frontmatter: Frontmatter;
+}
+
+const { frontmatter } = Astro.props;
+const formattedDate = frontmatter.date
+  ? new Date(frontmatter.date).toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : undefined;
+---
+<BaseLayout
+  title={`${frontmatter.title} — Essenfont`}
+  description={frontmatter.description}
+  canonical={Astro.url.pathname}
+>
+  <article class="blog-post">
+    <a href="/blog" class="back-link">&larr; All posts</a>
+    <header class="post-head">
+      <h1>{frontmatter.title}</h1>
+      {(formattedDate || frontmatter.authors?.length) && (
+        <p class="post-meta">
+          {formattedDate && <time>{formattedDate}</time>}
+          {formattedDate && frontmatter.authors?.length && <span> &middot; </span>}
+          {frontmatter.authors?.length && <span>{frontmatter.authors.join(', ')}</span>}
+        </p>
+      )}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-post { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+  .back-link {
+    display: inline-block;
+    font-family: var(--spec-font-mono);
+    font-size: 0.8rem;
+    color: var(--ef-text-2);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+  }
+  .back-link:hover { color: var(--ef-accent); }
+  .post-head { margin-bottom: 2rem; }
+  .post-head h1 {
+    font-family: var(--spec-font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+  }
+  .post-meta {
+    font-family: var(--spec-font-mono);
+    font-size: 0.8rem;
+    color: var(--ef-text-3);
+    margin: 0;
+  }
+</style>
