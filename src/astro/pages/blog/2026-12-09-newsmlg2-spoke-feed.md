@@ -4,12 +4,21 @@ date: 2026-12-09
 authors:
   - Essenfont
 
-title: "Essenfont: typeface engineering in the open"
-description: "Open font engineering tooling and typefaces — sources, pipelines, and published families."
+
+title: "essenfont: every Unicode 17 codepoint in a single OpenType Collection"
+description: "A single redistributable OpenType Collection covering every assigned Unicode 17 codepoint — approximately 131,000 characters — built with Ruby and fontisan, released under the OFL."
 ---
 
-Essenfont treats typefaces as engineering artifacts: sources, build pipelines, and published families maintained in the open.
+A font that claims coverage of a script makes a testable claim: every assigned
+codepoint is rendered, or the skipped codepoints are named. essenfont makes
+the maximal claim — a single redistributable OpenType Collection (OTC)
+covering every assigned Unicode 17 codepoint, approximately 131,000
+characters, in one file.
 
-This site publishes the project news and the engineering notes — what is being built, what shipped, and how the tooling works.
+The collection is produced by an engineering
+pipeline rather than by tracing: Ruby and fontisan assemble the OTC, and the
+pipeline is published under the SIL Open Font License.
 
-Essenfont is developed under the [essenfont organization](https://github.com/essenfont).
+essenfont is developed
+under the essenfont organization; the collection, the sources, and the
+coverage documentation are available on this site and in the repository.
