@@ -111,7 +111,7 @@ const escapeSeq = cEscape(cp);
     <nav class="ucp-crumbs">
       <a href="/unicode">Unicode</a>
       <span>›</span>
-      <a href={`/unicode/plane/${planeKey}`}>{plane?.shortName}</a>
+      <a href={`/unicode/plane/${plane?.code ?? planeKey}`}>{plane?.shortName}</a>
       <span>›</span>
       <a href={`/unicode/block/${blockSlug}`}>{blockDisplayName(block.name)}</a>
       <span>›</span>
@@ -206,7 +206,7 @@ const escapeSeq = cEscape(cp);
           <dt>Block</dt>
           <dd><a href={`/unicode/block/${blockSlug}`}>{blockDisplayName(block.name)}</a></dd>
           <dt>Plane</dt>
-          <dd><a href={`/unicode/plane/${planeKey}`}>{plane?.name} ({plane?.shortName})</a></dd>
+          <dd><a href={`/unicode/plane/${plane?.code ?? planeKey}`}>{plane?.name} ({plane?.shortName})</a></dd>
           {char.bidiClass && (
             <>
               <dt>Bidirectional</dt>

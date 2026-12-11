@@ -56,6 +56,30 @@ const todayHex = todayCp.toString(16).toUpperCase().padStart(4, '0');
     </nav>
     <div class="nf-surprise"><RandomCodepoint client:idle /></div>
   </article>
+  <script is:inline>
+    // GitHub Pages serves this 404 page for any missing URL. Normalize the
+    // legacy Unicode URL forms so old links resolve even when the explicit
+    // redirect pages don't cover the exact spelling (e.g. lowercase hex):
+    //   /unicode/char/41        → /unicode/char/0041   (unpadded → padded)
+    //   /unicode/char/a66e      → /unicode/char/A66E   (lowercase → uppercase)
+    //   /unicode/plane/bmp      → /unicode/plane/0     (name → numeric code)
+    (function () {
+      var charMatch = location.pathname.match(/^\/unicode\/char\/([0-9a-fA-F]{1,8})\/?$/);
+      if (charMatch) {
+        var canonical = charMatch[1].toUpperCase().padStart(4, '0');
+        if (canonical !== charMatch[1]) {
+          location.replace('/unicode/char/' + canonical);
+          return;
+        }
+      }
+      var planeCodes = { bmp: '0', smp: '1', sip: '2', tip: '3', ssp: 'E', 'pua-a': 'F', 'pua-b': '10' };
+      var planeMatch = location.pathname.match(/^\/unicode\/plane\/([A-Za-z][A-Za-z-]*)\/?$/);
+      if (planeMatch) {
+        var code = planeCodes[planeMatch[1].toLowerCase()];
+        if (code) location.replace('/unicode/plane/' + code);
+      }
+    })();
+  </script>
 </BaseLayout>
 
 <style>

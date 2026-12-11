@@ -5,6 +5,12 @@ import BrandMark from '../components/BrandMark.astro';
 import SpecimenTile from '../components/SpecimenTile.astro';
 import AutoTypingHeadline from '../components/AutoTypingHeadline.vue';
 import CountUp from '../components/CountUp.vue';
+import SectionRule from '../components/SectionRule.astro';
+import TofuDemo from '../components/TofuDemo.astro';
+import GlyphSpotlight from '../components/GlyphSpotlight.vue';
+import SizeComparison from '../components/SizeComparison.astro';
+import DonorShowcase from '../components/DonorShowcase.astro';
+import CoverageMap from '../components/CoverageMap.vue';
 import { loadUnicodeVersion } from '../lib/unicode';
 import { loadStats } from '../lib/stats';
 import { formatBytes } from '../lib/ssr';
@@ -134,6 +140,43 @@ const otcMB = Math.round((stats.fontBinaries.otcSizeBytes ?? 0) / 1024 / 1024);
     <a href="/unicode" class="see-all">Browse all {version.blockCount} blocks →</a>
   </section>
 
+  {/* ─── Tofu before/after (restored showcase) ─── */}
+  <section class="home-showcase">
+    <div class="home-container">
+      <SectionRule roman="i" title="Tofu, no more" meta="same text · two fonts" />
+      <p class="home-lede">
+        Every missing glyph in your font becomes a rectangle — typographers
+        call it <em>tofu</em>. Same string below: the system default shows
+        boxes where rare scripts live; essenfont shows the real outlines.
+      </p>
+      <TofuDemo />
+    </div>
+  </section>
+
+  {/* ─── Glyph spotlight carousel (restored showcase) ─── */}
+  <section class="home-showcase">
+    <div class="home-container">
+      <SectionRule roman="ii" title="Every assigned character" meta={`8 of ${version.charCount.toLocaleString()} →`} />
+    </div>
+    <GlyphSpotlight client:visible />
+  </section>
+
+  {/* ─── CFF2 size comparison (restored showcase) ─── */}
+  <section class="home-showcase">
+    <div class="home-container">
+      <SectionRule roman="iii" title="CFF2 cuts the download in half" />
+      <SizeComparison />
+    </div>
+  </section>
+
+  {/* ─── Donor showcase (restored showcase) ─── */}
+  <section class="home-showcase">
+    <div class="home-container">
+      <SectionRule roman="iv" title="Built from the best" meta={`${stats.donorCount} donor families · OFL wherever possible`} />
+      <DonorShowcase />
+    </div>
+  </section>
+
   {/* ─── How it works ─── */}
   <section class="how-section">
     <div class="section-header">
@@ -161,6 +204,13 @@ const otcMB = Math.round((stats.fontBinaries.otcSizeBytes ?? 0) / 1024 / 1024);
     </div>
     <a href="/docs/pipeline" class="see-all">Read the full pipeline →</a>
   </section>
+
+  {/* ─── Coverage map (restored showcase) ─── */}
+  {stats.coverage && (
+    <section class="home-coverage">
+      <CoverageMap client:visible data={stats.coverage} />
+    </section>
+  )}
 
   {/* ─── Final CTA ─── */}
   <section class="cta-section">
@@ -373,6 +423,34 @@ const otcMB = Math.round((stats.fontBinaries.otcSizeBytes ?? 0) / 1024 / 1024);
     padding: 4rem 1.5rem;
     max-width: 1100px;
     margin: 0 auto;
+  }
+
+  /* ─── Restored showcase sections ─── */
+  .home-showcase {
+    padding: 4rem 0;
+    border-top: 1px solid var(--ef-rule);
+  }
+  .home-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .home-lede {
+    font-family: var(--spec-font-display);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 64ch;
+    margin: 0 0 2.5rem;
+    color: var(--ef-text-2);
+  }
+  .home-lede em {
+    color: var(--ef-accent);
+    font-style: italic;
+  }
+  .home-coverage {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--ef-rule);
   }
   .section-header {
     text-align: center;
