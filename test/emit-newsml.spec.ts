@@ -76,15 +76,27 @@ describe('NewsML-G2 spoke emission', () => {
         expect(existsSync(join('dist', 'blog', post.id, 'index.html'))).toBe(true);
       }
 
-      // 4. Listing page /blog is built and links every post
+      // 4. Listing page /blog is built and links every post with real content
       const blogIndexPath = join('dist', 'blog', 'index.html');
       expect(existsSync(blogIndexPath)).toBe(true);
       const blogIndexHtml = readFileSync(blogIndexPath, 'utf8');
+      expect(blogIndexHtml).not.toContain('No posts yet.');
       for (const post of posts) {
         expect(blogIndexHtml).toContain(`/blog/${post.id}`);
       }
 
-      // 5. Re-emitting produces byte-identical output
+      // 5. Internal network-membership post is absent; product launch post is the headline
+      expect(posts.some((p) => p.id.includes('newsmlg2-spoke-feed'))).toBe(false);
+      expect(existsSync(join('dist', 'blog', '2026-12-09-newsmlg2-spoke-feed'))).toBe(false);
+      expect(feedXml).not.toContain('newsmlg2-spoke-feed');
+
+      const headlines = [...feedXml.matchAll(/<headline>([^<]+)<\/headline>/g)].map((m) => m[1]);
+      expect(headlines[0]).toBe(
+        'essenfont: every assigned codepoint of Unicode 17 in one distributable collection',
+      );
+      expect(blogIndexHtml).toContain(headlines[0]);
+
+      // 6. Re-emitting produces byte-identical output
       const beforeFiles = walkFiles(OUT_DIR);
       const beforeBytes = new Map(beforeFiles.map((f) => [f, readFileSync(f)]));
 
