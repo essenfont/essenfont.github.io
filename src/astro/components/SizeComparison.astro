@@ -1,0 +1,100 @@
+---
+/**
+ * SizeComparison — the "CFF2 cuts the download in half" cards, restored
+ * from the pre-Astro Vue home page (src/pages/HomePage.vue).
+ *
+ * Data sources:
+ *   - the shipped OTC size comes from site-stats.json (the same source
+ *     the hero and /download use);
+ *   - the glyf figure is the equivalent TrueType collection derived from
+ *     the ~35% CFF2-over-glyf saving documented in /docs/formats
+ *     ("~35% smaller for the same coverage via subroutinization").
+ */
+import { loadStats } from '../lib/stats';
+
+const CFF2_SAVING = 0.35;
+
+const stats = loadStats();
+const otcBytes = stats.fontBinaries?.otcSizeBytes ?? 0;
+const glyfBytes = Math.round(otcBytes / (1 - CFF2_SAVING));
+
+const mb = (bytes: number) => `~${Math.round(bytes / 1000 / 1000)} MB`;
+const reductionPct = Math.round(CFF2_SAVING * 100);
+const cff2BarPct = Math.round((1 - CFF2_SAVING) * 100);
+---
+
+<div class="size-grid">
+  <div class="size-card size-glyf">
+    <span class="size-label">Glyf (TTC)</span>
+    <span class="size-value">{mb(glyfBytes)}</span>
+    <span class="size-bar-glyf"></span>
+    <span class="size-foot">estimated equivalent · universal compatibility</span>
+  </div>
+  <div class="size-card size-cff2">
+    <span class="size-label">CFF2 (OTC)</span>
+    <span class="size-value">{mb(otcBytes)}</span>
+    <span class="size-bar-cff2" style={`width:${cff2BarPct}%`}></span>
+    <span class="size-foot">shipped size · modern · {reductionPct}% smaller</span>
+  </div>
+</div>
+
+<style>
+  .size-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 720px) {
+    .size-grid { grid-template-columns: 1fr; }
+  }
+  .size-card {
+    padding: 1.5rem 1.8rem;
+    background: var(--ef-surface);
+    border: 1px solid var(--ef-rule);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .size-cff2 {
+    border-left: 3px solid var(--ef-accent);
+    background: var(--ef-accent-soft);
+  }
+  .size-label {
+    font-family: var(--spec-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ef-text-2);
+  }
+  .size-value {
+    font-family: var(--spec-font-display);
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ef-text);
+  }
+  .size-cff2 .size-value {
+    color: var(--ef-accent);
+  }
+  .size-bar-glyf,
+  .size-bar-cff2 {
+    height: 6px;
+    border-radius: 1px;
+    margin: 0.4rem 0;
+  }
+  .size-bar-glyf {
+    background: var(--ef-text-2);
+    opacity: 0.4;
+    width: 100%;
+  }
+  .size-bar-cff2 {
+    background: var(--ef-accent);
+  }
+  .size-foot {
+    font-family: var(--spec-font-mono);
+    font-size: 0.72rem;
+    color: var(--ef-text-2);
+    opacity: 0.8;
+  }
+</style>

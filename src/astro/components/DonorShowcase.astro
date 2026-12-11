@@ -1,0 +1,197 @@
+---
+/**
+ * DonorShowcase — the data-driven donor grid, restored from the
+ * pre-Astro Vue home page (src/pages/HomePage.vue).
+ *
+ * The old page hardcoded six donor cards; this version keeps the same
+ * card shape but derives every field — family, license, author, covered
+ * blocks, and the specimen glyphs — from the donor registry that powers
+ * /donors (public/donors.json), so there is a single source of truth.
+ * The total count comes from the same source the hero uses.
+ */
+import { loadDonors, loadDonorDetail } from '../lib/donors';
+import { loadBlockCharacters, slugifyBlockName } from '../lib/unicode';
+import { loadStats } from '../lib/stats';
+
+interface FeaturedDonor {
+  slug: string;
+  family: string;
+  license: string;
+  author: string;
+  coversLabel: string;
+  sample: string;
+}
+
+// Curated ordering for the home grid; anything missing falls back to the
+// widest-coverage donors from the registry.
+const FEATURED_SLUGS = ['noto-sans', 'fsung-m', 'lentariso', 'kedebideri', 'uni-hieroglyphica'];
+
+function sampleGlyphsFor(slug: string): string {
+  const detail = loadDonorDetail(slug);
+  const blocks = (detail?.covers ?? []).slice(0, 3);
+  const glyphs: string[] = [];
+  for (const blockId of blocks) {
+    const chars = loadBlockCharacters(slugifyBlockName(blockId));
+    const printable = chars.find(
+      (c) => /^[LNS]/.test(c.category ?? '') && c.cp >= 0x20,
+    );
+    if (printable && !glyphs.includes(String.fromCodePoint(printable.cp))) {
+      glyphs.push(String.fromCodePoint(printable.cp));
+    }
+    if (glyphs.length >= 5) break;
+  }
+  return glyphs.join(' ') || '字';
+}
+
+function humanizeBlockId(blockId: string): string {
+  return blockId.replace(/_/g, ' ');
+}
+
+const allDonors = loadDonors();
+const bySlug = new Map(allDonors.map((d) => [d.slug, d]));
+
+const featured: FeaturedDonor[] = [];
+const usedSlugs = new Set<string>();
+for (const slug of FEATURED_SLUGS) {
+  const d = bySlug.get(slug);
+  if (!d) continue;
+  usedSlugs.add(slug);
+  featured.push({
+    slug: d.slug,
+    family: d.family,
+    license: d.license,
+    author: d.author,
+    coversLabel: humanizeBlockId(d.first_cover || (d.covers_count ? `${d.covers_count} blocks` : '')),
+    sample: sampleGlyphsFor(d.slug),
+  });
+}
+// Fill any missing slots with the widest-coverage donors from the registry.
+const rest = [...allDonors]
+  .filter((d) => !usedSlugs.has(d.slug))
+  .sort((a, b) => b.covers_count - a.covers_count);
+while (featured.length < 6 && rest.length > 0) {
+  const d = rest.shift()!;
+  usedSlugs.add(d.slug);
+  featured.push({
+    slug: d.slug,
+    family: d.family,
+    license: d.license,
+    author: d.author,
+    coversLabel: humanizeBlockId(d.first_cover || `${d.covers_count} blocks`),
+    sample: sampleGlyphsFor(d.slug),
+  });
+}
+
+const donorCount = loadStats().donorCount ?? allDonors.length;
+const licenseClass = (license: string) =>
+  `donor-license lic-${license.toLowerCase().replace(/[^a-z0-9-]/g, '-')}`;
+---
+
+<div class="donor-grid">
+  {featured.map((d) => (
+    <a href={`/donors/${d.slug}`} class="donor-card">
+      <span class="donor-sample">{d.sample}</span>
+      <span class="donor-name">{d.family}</span>
+      <span class="donor-covers">{d.coversLabel}</span>
+      <span class="donor-meta">
+        <span class={licenseClass(d.license)}>{d.license}</span>
+        <span class="donor-note">{d.author}</span>
+      </span>
+    </a>
+  ))}
+</div>
+<p class="donor-more">
+  <a href="/donors">See all {donorCount} donors →</a>
+</p>
+
+<style>
+  .donor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .donor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.4rem 1.5rem 1.2rem;
+    background: var(--ef-surface);
+    border: 1px solid var(--ef-rule);
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+  .donor-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--ef-accent);
+    box-shadow: var(--ef-shadow-sm);
+  }
+  .donor-sample {
+    font-family: var(--spec-font-glyph), var(--spec-font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--ef-text);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+  .donor-name {
+    font-family: var(--spec-font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ef-text);
+    margin-top: 0.5rem;
+  }
+  .donor-covers {
+    font-family: var(--spec-font-display);
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--ef-text-2);
+  }
+  .donor-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: baseline;
+    margin-top: 0.4rem;
+  }
+  .donor-license {
+    font-family: var(--spec-font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(28, 26, 24, 0.06);
+    color: var(--ef-text-2);
+  }
+  .donor-license.lic-ofl {
+    background: color-mix(in srgb, #5e7c4e 14%, transparent);
+    color: #5e7c4e;
+  }
+  html.light .donor-license.lic-ofl {
+    color: #47613a;
+  }
+  .donor-license.lic-fsung-nc {
+    background: var(--ef-accent-muted);
+    color: var(--ef-accent);
+  }
+  .donor-note {
+    font-family: var(--spec-font-mono);
+    font-size: 0.7rem;
+    color: var(--ef-text-2);
+    opacity: 0.7;
+  }
+  .donor-more {
+    margin-top: 1.5rem;
+    font-family: var(--spec-font-mono);
+    font-size: 0.85rem;
+  }
+  .donor-more a {
+    color: var(--ef-accent);
+    text-decoration: none;
+  }
+  .donor-more a:hover {
+    text-decoration: underline;
+  }
+</style>

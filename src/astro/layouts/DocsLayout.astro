@@ -2,15 +2,28 @@
 import BaseLayout from './BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
 export interface Props {
   title: string;
   description?: string;
   canonical?: string;
+  /** The docs entry id (e.g. "install") — locates the page for the Next link. */
+  slug?: string;
+  /** Rendered page headings — powers the per-page table of contents. */
+  headings?: Heading[];
 }
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, slug, headings = [] } = Astro.props;
 
 const allDocs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const currentIndex = slug ? allDocs.findIndex((d) => d.id === slug) : -1;
+const nextDoc = currentIndex >= 0 && currentIndex < allDocs.length - 1 ? allDocs[currentIndex + 1] : null;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <BaseLayout title={`${title} — Essenfont Docs`} description={description} canonical={canonical}>
@@ -29,16 +42,34 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.order - b.da
     </aside>
     <main class="docs-main prose">
       <slot />
+      {nextDoc && (
+        <a href={`/docs/${nextDoc.id}`} class="docs-next" rel="next">
+          <span class="docs-next-label">Next</span>
+          <span class="docs-next-title">{nextDoc.data.title} →</span>
+        </a>
+      )}
     </main>
+    {toc.length > 0 && (
+      <aside class="docs-toc" aria-label="On this page">
+        <p class="docs-toc-label">On this page</p>
+        <ul>
+          {toc.map((h) => (
+            <li class:list={[`toc-depth-${h.depth}`]}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
   </div>
 </BaseLayout>
 
 <style>
   .docs-layout {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 200px minmax(0, 1fr) 200px;
     gap: 2rem;
     padding: 2rem 1.5rem 4rem;
   }
@@ -162,6 +193,77 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.order - b.da
     text-underline-offset: 2px;
   }
 
+  .docs-toc {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+  .docs-toc-label {
+    font-family: var(--spec-font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ef-text-3);
+    margin: 1rem 0 0.4rem;
+  }
+  .docs-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-left: 1px solid var(--ef-rule);
+  }
+  .docs-toc li a {
+    display: block;
+    padding: 0.15rem 0 0.15rem 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--ef-text-2);
+    text-decoration: none;
+    transition: color 0.12s;
+  }
+  .docs-toc li a:hover { color: var(--ef-accent); }
+  .docs-toc .toc-depth-3 a {
+    padding-left: 1.4rem;
+    font-size: 0.7rem;
+  }
+
+  .docs-next {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.1rem 1.4rem;
+    border: 1px solid var(--ef-rule);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .docs-next:hover {
+    border-color: var(--ef-accent);
+    box-shadow: var(--ef-shadow-sm);
+  }
+  .docs-next-label {
+    font-family: var(--spec-font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ef-text-3);
+  }
+  .docs-next-title {
+    font-family: var(--spec-font-display);
+    font-size: 1.1rem;
+    color: var(--ef-accent);
+  }
+
+  @media (max-width: 1100px) {
+    .docs-layout { grid-template-columns: 200px minmax(0, 1fr); }
+    .docs-toc { display: none; }
+  }
   @media (max-width: 768px) {
     .docs-layout { grid-template-columns: 1fr; }
     .docs-nav { display: none; }
