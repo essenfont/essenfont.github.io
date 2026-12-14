@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Privacy Policy — Essenfont"
+  description="Privacy policy for the Essenfont website (essenfont.github.io), an open-source project of Ribose."
+  canonical="/privacy"
+>
+  <article class="legal-page">
+    <header class="page-head">
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">Last updated: December 2026</p>
+    </header>
+    <section class="prose">
+      <p>
+        This website (<strong>essenfont.github.io</strong>) is operated by Ribose Inc. as the public documentation and Unicode browser for the Essenfont project.
+      </p>
+
+      <h2>Information we collect</h2>
+      <p>
+        This site is a static website hosted on GitHub Pages. We do not run server-side tracking, user accounts, advertising networks, or third-party analytics scripts.
+      </p>
+      <ul>
+        <li><strong>Local storage:</strong> Your browser may store your light/dark theme preference locally using <code>localStorage</code>. This value never leaves your device.</li>
+        <li><strong>Fonts and hosting:</strong> Static assets and web fonts may be served via GitHub Pages or Google Fonts, which handle standard HTTP request logs (such as IP address and user-agent) in accordance with their respective privacy policies.</li>
+      </ul>
+
+      <h2>Third-party links</h2>
+      <p>
+        Pages on this site link to external repositories, specifications, and websites such as GitHub, Unicode.org, and <a href="https://www.ribose.com" target="_blank" rel="noopener">ribose.com</a>. Those sites are governed by their own privacy policies.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy inquiries regarding Ribose open-source properties, please visit <a href="https://www.ribose.com" target="_blank" rel="noopener">ribose.com</a> or open an issue on <a href="https://github.com/essenfont/essenfont.github.io" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  .page-head { margin-bottom: 2rem; }
+  h1 { font-family: var(--spec-font-display); font-size: 2rem; margin: 0 0 0.5rem; }
+  .legal-meta { font-family: var(--spec-font-mono); font-size: 0.78rem; color: var(--ef-text-3); margin: 0; }
+</style>
