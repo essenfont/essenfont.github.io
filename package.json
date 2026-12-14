@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/gen-releases.mjs && node scripts/gen-donors.mjs && node scripts/gen-coverage.mjs && node scripts/gen-site-stats.mjs && node scripts/gen-search-index.mjs && astro build && node scripts/emit-newsml.mjs",
+    "check:conformance": "node scripts/site-conformance-check.mjs --skip-dir unicode/char",
     "preview": "astro preview",
     "gen-stats": "node scripts/gen-site-stats.mjs",
     "gen-releases": "node scripts/gen-releases.mjs",

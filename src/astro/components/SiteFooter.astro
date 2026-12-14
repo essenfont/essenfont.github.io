@@ -20,7 +20,9 @@ const year = new Date().getFullYear();
     <div class="footer-col footer-col--brand">
       <p class="footer-name">Essenfont</p>
       <p class="footer-tag">Universal Unicode 17 font</p>
+      <p class="footer-attribution">An open source project of <a href="https://www.ribose.com" target="_blank" rel="noopener">Ribose</a>.</p>
       <p class="footer-copy">&copy; {year} Ribose Inc.</p>
+      <p class="footer-license">Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       {latest && (
         <p class="footer-version">
           <span class="mono">{latest.tag}</span>
@@ -36,6 +38,8 @@ const year = new Date().getFullYear();
       <a href="/docs/usage">How to use</a>
       <a href="/docs">Docs</a>
       <a href="/download">Releases</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
     </nav>
 
     <nav class="footer-col footer-col--ecosystem" aria-label="Ecosystem">
@@ -79,7 +83,15 @@ const year = new Date().getFullYear();
     opacity: 0.7;
     margin: 0 0 0.4rem;
   }
-  .footer-copy { font-size: 0.75rem; opacity: 0.6; margin: 0; }
+  .footer-copy,
+  .footer-attribution,
+  .footer-license { font-size: 0.75rem; opacity: 0.65; margin: 0; }
+  .footer-col p a {
+    display: inline;
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .footer-version {
     font-family: var(--spec-font-mono);
     font-size: 0.72rem;

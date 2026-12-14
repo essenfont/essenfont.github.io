@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Terms of Use — Essenfont"
+  description="Terms of use for the Essenfont website (essenfont.github.io), an open-source project of Ribose."
+  canonical="/terms"
+>
+  <article class="legal-page">
+    <header class="page-head">
+      <h1>Terms of Use</h1>
+      <p class="legal-meta">Last updated: December 2026</p>
+    </header>
+    <section class="prose">
+      <p>
+        By accessing <strong>essenfont.github.io</strong>, you agree to the following terms.
+      </p>
+
+      <h2>Website content</h2>
+      <p>
+        Unless otherwise noted, documentation and editorial content on this website are licensed under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.
+      </p>
+
+      <h2>Font binaries and donor licenses</h2>
+      <p>
+        The Essenfont font binaries distributed via GitHub Releases are assembled from multiple donor fonts and are governed by a mixed-license model. Please review the <a href="/license">License</a> page for details, including non-commercial restrictions on FSung (Full-Sung) CJK glyphs.
+      </p>
+
+      <h2>Unicode data</h2>
+      <p>
+        Unicode Character Database (UCD) metadata displayed in the Unicode browser is derived from official Unicode Consortium data files. Unicode and the Unicode Logo are registered trademarks of Unicode, Inc.
+      </p>
+
+      <h2>Disclaimer</h2>
+      <p>
+        This website and its associated software and font releases are provided &ldquo;as is&rdquo;, without warranty of any kind, express or implied. In no event shall Ribose Inc. or contributors be liable for any claim, damages, or other liability arising from the use of this site or the font.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  .page-head { margin-bottom: 2rem; }
+  h1 { font-family: var(--spec-font-display); font-size: 2rem; margin: 0 0 0.5rem; }
+  .legal-meta { font-family: var(--spec-font-mono); font-size: 0.78rem; color: var(--ef-text-3); margin: 0; }
+</style>
