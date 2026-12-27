@@ -64,12 +64,13 @@ describe('NewsML-G2 spoke emission', () => {
       const newsItems = feedXml.match(/<newsItem\b/g) ?? [];
       expect(newsItems.length).toBe(posts.length);
 
-      // 3. Every canonical equals https://essenfont.github.io/blog/<date>-<slug>
-      //    and matching built page dist/blog/<date>-<slug>/index.html exists
+      // 3. Every canonical equals <base>/blog/<date>-<slug>/ (the page's final
+      //    URL, no redirect) and matching built page
+      //    dist/blog/<date>-<slug>/index.html exists
       const canonicals = [
         ...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"/g),
       ].map((m) => m[1]);
-      const expectedCanonicals = posts.map((p) => `${BASE_URL}/blog/${p.id}`);
+      const expectedCanonicals = posts.map((p) => `${BASE_URL}/blog/${p.id}/`);
       expect(canonicals.slice().sort()).toEqual(expectedCanonicals.slice().sort());
 
       for (const post of posts) {
